@@ -1,0 +1,73 @@
+<!--
+Among the five plot types, the line chart makes the most snese. As it compares time vs measurement.
+This allows it to show clear trends that take place.
+-->
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Monthly Average Rainfall Plots</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+  </head>
+  <body>
+
+    <div id="pieDiv"></div>
+    <div id="barDiv"></div>
+    <div id="scatterDiv"></div>
+    <div id="lineDiv"></div>
+    <div id="bubbleDiv"></div>
+
+    <script>
+      var rainfall = [3.45, 3.18, 4.08, 4.10, 3.91, 4.09, 3.99, 3.87, 3.86, 4.39, 4.30, 4.03];
+      var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+      // Pie chart
+      var pieData = [{
+        values: rainfall,
+        labels: months,
+        type: 'pie'
+      }];
+      Plotly.newPlot('pieDiv', pieData, { title: 'Average Monthly Rainfall (Pie)' });
+
+      // Bar chart
+      var barData = [{
+        x: months,
+        y: rainfall,
+        type: 'bar'
+      }];
+      Plotly.newPlot('barDiv', barData, { title: 'Average Monthly Rainfall (Bar)' });
+
+      // Scatter plot
+      var scatterData = [{
+        x: months,
+        y: rainfall,
+        mode: 'markers',
+        type: 'scatter'
+      }];
+      Plotly.newPlot('scatterDiv', scatterData, { title: 'Average Monthly Rainfall (Scatter)' });
+
+      // Line chart
+      var lineData = [{
+        x: months,
+        y: rainfall,
+        mode: 'lines+markers',
+        type: 'scatter'
+      }];
+      Plotly.newPlot('lineDiv', lineData, { title: 'Average Monthly Rainfall (Line)' });
+
+      // Bubble chart
+      var bubbleData = [{
+        x: months,
+        y: rainfall,
+        mode: 'markers',
+        marker: {
+          size: rainfall.map(v => v * 10)
+        },
+        type: 'scatter'
+      }];
+      Plotly.newPlot('bubbleDiv', bubbleData, { title: 'Average Monthly Rainfall (Bubble)' });
+    </script>
+
+  </body>
+</html>
